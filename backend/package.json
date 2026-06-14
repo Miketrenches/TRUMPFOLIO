@@ -1,0 +1,40 @@
+{
+  "name": "trumpfolio-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Trumpfolio airdrop bot — claims pump.fun creator fees, buys the disclosed basket via Jupiter, distributes xStocks to holders every 5 minutes.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.10.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/cron.ts",
+    "start": "node --enable-source-maps dist/cron.js",
+    "once": "tsx src/cron.ts --once",
+    "check:fees": "tsx src/scripts/check-fees.ts",
+    "check:swaps": "tsx src/scripts/check-swaps.ts",
+    "check:wallet": "tsx src/scripts/check-wallet.ts",
+    "grind-mint": "tsx src/scripts/grind-mint.ts",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@pump-fun/pump-sdk": "^1.5.0",
+    "@pump-fun/pump-swap-sdk": "^1.5.0",
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.98.0",
+    "bn.js": "^5.2.1",
+    "bs58": "^6.0.0",
+    "dotenv": "^16.4.5",
+    "node-cron": "^3.0.3",
+    "p-limit": "^6.1.0",
+    "pino": "^9.5.0",
+    "pino-pretty": "^11.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/node-cron": "^3.0.11",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

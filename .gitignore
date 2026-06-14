@@ -1,0 +1,24 @@
+# ===== NEVER commit secrets =====
+.env
+.env.*
+!.env.example
+**/mint-private-key.txt
+**/mint-keypair.json
+**/treasury-keypair.json
+
+# ===== Backend (bot runs on VPS only — not needed on Vercel) =====
+backend/node_modules/
+backend/dist/
+backend/logs/
+backend/.env
+backend/.env.*
+
+# ===== Dependencies / build =====
+node_modules/
+dist/
+*.log
+
+# ===== OS / editor =====
+.DS_Store
+Thumbs.db
+.cursor/

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Trumpfolio · Hold the coin. Own the President's portfolio.</title>
+    <meta
+      name="description"
+      content="Twelve disclosed names. One on-chain basket. Hold $TRUMPFOLIO and receive real tokenized US equities every five minutes."
+    />
+    <link rel="icon" href="assets/coin.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT@9..144,600;9..144,700;9..144,800;9..144,900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-view="dashboard" data-video="loading">
+    <!--
+      ============================== BACKGROUND VIDEO ==============================
+      Drop your looping Trump edit at:
+        assets/hero.mp4      (required — primary source, H.264)
+        assets/hero.webm     (optional — better compression for Chrome/Firefox)
+    -->
+    <video
+      class="bg-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="assets/coin.png"
+      aria-hidden="true"
+    >
+      <source src="assets/hero.webm" type="video/webm" />
+      <source src="assets/hero.mp4" type="video/mp4" />
+    </video>
+
+    <div class="bg-scrim" aria-hidden="true"></div>
+    <div class="bg-grain" aria-hidden="true"></div>
+    <div class="bg-fallback" aria-hidden="true"></div>
+
+    <!-- ============================== CRT / OLD-TV LAYERS ============================== -->
+    <div class="crt-vignette" aria-hidden="true"></div>
+    <div class="crt-scanlines" aria-hidden="true"></div>
+    <div class="crt-tracking" aria-hidden="true"></div>
+
+    <!-- ============================== STAGE ============================== -->
+    <main class="stage" role="main">
+      <!-- ===== minimal top nav ===== -->
+      <header class="topnav">
+        <a href="#dashboard" class="brand" data-view-link="dashboard" aria-label="Trumpfolio home">
+          <img class="brand__coin" src="assets/coin.png" alt="" />
+          <div class="brand__name">Trump<span class="brand__name-f">folio</span></div>
+        </a>
+
+        <nav class="topnav__links" aria-label="Primary">
+          <a href="#dashboard" class="link link--active" data-view-link="dashboard">Dashboard</a>
+          <a href="#mechanics" class="link"             data-view-link="mechanics">How it works</a>
+        </nav>
+
+        <div class="topnav__right">
+          <div class="birthday" title="Donald J. Trump · b. June 14, 1946">
+            <span class="birthday__dot" aria-hidden="true"></span>
+            <span class="birthday__label">June 14</span>
+            <span class="birthday__sep" aria-hidden="true"></span>
+            <span class="birthday__date">79</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== dashboard view: hero (left) + holdings panel (right) ===== -->
+      <section class="stage__body view view--dashboard" aria-label="Dashboard">
+        <div class="hero">
+          <div class="eyebrow">
+            <span class="eyebrow__star" aria-hidden="true">★</span>
+            Birthday Drop · Vol. 79
+          </div>
+
+          <h1 class="hero__title">
+            <span class="hero__line">Hold the coin.</span>
+            <span class="hero__line hero__line--gold">Own the President's portfolio.</span>
+          </h1>
+
+          <p class="hero__copy">
+            Twelve disclosed equities. Tokenized on Solana. Auto-bought and
+            airdropped to every holder, every five minutes &mdash; while you sleep.
+          </p>
+
+          <div class="hero__cta">
+            <a id="buyCta" href="#" target="_blank" rel="noopener" class="btn btn--primary">
+              <span>Buy <span class="mono-tag">$TRUMPFOLIO</span></span>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path
+                  d="M5 10h9m0 0-3.5-3.5M14 10l-3.5 3.5"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a href="#mechanics" class="btn btn--ghost" data-view-link="mechanics">How it works</a>
+          </div>
+        </div>
+
+        <!-- ===== holdings panel (live stats + countdown + 12-row table) ===== -->
+        <aside class="holdings" aria-label="Live market and disclosed holdings">
+          <div class="holdings__head">
+            <div class="h-eyebrow">
+              <span class="live-dot" aria-hidden="true"></span>
+              Live · Cycle <span class="status__cycle">79</span>
+            </div>
+            <div class="h-chip">12 · 100%</div>
+          </div>
+
+          <div class="h-stats">
+            <div class="h-stat">
+              <div class="h-stat__k">Treasury</div>
+              <div class="h-stat__v"><span data-counter="0">0.00</span><em>SOL</em></div>
+            </div>
+            <div class="h-stat">
+              <div class="h-stat__k">Distributed</div>
+              <div class="h-stat__v"><span data-counter="0">0.00</span></div>
+            </div>
+            <div class="h-stat">
+              <div class="h-stat__k">Holders</div>
+              <div class="h-stat__v"><span data-counter="0">0</span></div>
+            </div>
+            <div class="h-stat">
+              <div class="h-stat__k">Cycles</div>
+              <div class="h-stat__v"><span data-counter="0">0</span></div>
+            </div>
+          </div>
+
+          <div class="h-countdown" role="timer" aria-live="polite">
+            <div>
+              <div class="h-countdown__k">Next Drop</div>
+              <div class="h-countdown__sub">Every 5 minutes · automatic</div>
+            </div>
+            <div class="h-countdown__v" id="countdown">04:57</div>
+          </div>
+
+          <div class="h-section">
+            <div class="h-section__k">The Disclosed Holdings</div>
+            <div class="h-section__sub">Weighted by 13F filings</div>
+          </div>
+
+          <div class="ledger" role="table" aria-label="12 disclosed equities">
+            <div class="ledger__head" role="row">
+              <div role="columnheader">#</div>
+              <div role="columnheader">Equity</div>
+              <div role="columnheader">Symbol</div>
+              <div role="columnheader">Sector</div>
+              <div role="columnheader" class="ledger__num">Weight</div>
+            </div>
+
+            <div class="ledger__row" role="row">
+              <div role="cell" class="ledger__rank">01</div>
+              <div role="cell" class="ledger__co"><span class="dot dot--nvda"></span>NVIDIA</div>
+              <div role="cell" class="mono">NVDAx</div>
+              <div role="cell" class="muted">Semiconductors</div>
+              <div role="cell" class="ledger__num gold">13.70%</div>
+            </div>
+            <div class="ledger__row" role="row">
+              <div role="cell" class="ledger__rank">02</div>
+              <div role="cell" class="ledger__co"><span class="dot dot--tsla"></span>Tesla</div>
+              <div role="cell" class="mono">TSLAx</div>
+              <div role="cell" class="muted">Automotive</div>
+              <div role="cell" class="ledger__num gold">12.33%</div>
+            </div>
+            <div class="ledger__row" role="row">
+              <div role="cell" class="ledger__rank">03</div>
+              <div role="cell" class="ledger__co"><span class="dot dot--aapl"></span>Apple</div>
+              <div role="cell" class="mono">AAPLx</div>
+              <div role="cell" class="muted">Consumer Tech</div>
+              <div role="cell" class="ledger__num gold">11.64%</div>
+            </div>
+            <div class="ledger__row" role="row" title="SPY (SPYx) — liquid substitute for XOM until XOMx routes on Jupiter">
+              <div role="cell" class="ledger__rank">04</div>
+              <div role="cell" class="ledger__co"><span class="dot dot--spy"></span>SPDR S&amp;P 500<span class="sub">†</span></div>
+              <div role="cell" class="mono">SPYx</div>
+              <div role="cell" class="muted">Broad Market</div>
+              <div role="cell" class="ledger__num gold">9.59%</div>
+            </div>
+            <div class="ledger__row" role="row" title="Berkshire (BRK.Bx) — liquid substitute for JPM until JPMx routes on Jupiter">
+              <div role="cell" class="ledger__rank">05</div>
+              <div role="cell" class="ledger__co"><span class="dot dot--brkb"></span>Berkshire Hathaway<span class="sub">†</span></div>
+              <div role="cell" class="mono">BRK.Bx</div>
+              <div role="cell" class="muted">Financials</div>
+              <div role="cell" class="ledger__num gold">8.90%</div>
+            </div>
+            <div class="ledger__row" role="row">
+              <div role="cell" class="ledger__rank">06</div>
+              <div role="cell" class="ledger__co"><span class="dot dot--pltr"></span>Palantir</div>
+              <div role="cell" class="mono">PLTRx</div>
+              <div role="cell" class="muted">Software</div>
+              <div role="cell" class="ledger__num gold">8.22%</div>
+            </div>
+            <div class="ledger__row" role="row" title="Broadcom (AVGOx) — sector substitute for DELL until DELLx lists on xStocks">
+              <div role="cell" class="ledger__rank">07</div>
+              <div role="cell" class="ledger__co"><span class="dot dot--avgo"></span>Broadcom<span class="sub">†</span></div>
+              <div role="cell" class="mono">AVGOx</div>
+              <div role="cell" class="muted">Semiconductors</div>
+              <div role="cell" class="ledger__num gold">7.53%</div>
+            </div>
+            <div class="ledger__row" role="row">
+              <div role="cell" class="ledger__rank">08</div>
+              <div role="cell" class="ledger__co"><span class="dot dot--intc"></span>Intel</div>
+              <div role="cell" class="mono">INTCx</div>
+              <div role="cell" class="muted">Semiconductors</div>
+              <div role="cell" class="ledger__num gold">6.85%</div>
+            </div>
+            <div class="ledger__row" role="row" title="Robinhood (HOODx) — liquid substitute for GS until GSx routes on Jupiter">
+              <div role="cell" class="ledger__rank">09</div>
+              <div role="cell" class="ledger__co"><span class="dot dot--hood"></span>Robinhood<span class="sub">†</span></div>
+              <div role="cell" class="mono">HOODx</div>
+              <div role="cell" class="muted">Financials</div>
+              <div role="cell" class="ledger__num gold">6.85%</div>
+            </div>
+            <div class="ledger__row" role="row" title="Alphabet (GOOGLx) — sector substitute for MU until MUx lists on xStocks">
+              <div role="cell" class="ledger__rank">10</div>
+              <div role="cell" class="ledger__co"><span class="dot dot--googl"></span>Alphabet<span class="sub">†</span></div>
+              <div role="cell" class="mono">GOOGLx</div>
+              <div role="cell" class="muted">Large Cap Tech</div>
+              <div role="cell" class="ledger__num gold">5.48%</div>
+            </div>
+            <div class="ledger__row" role="row" title="Coinbase (COINx) — liquid substitute for V until Vx routes on Jupiter">
+              <div role="cell" class="ledger__rank">11</div>
+              <div role="cell" class="ledger__co"><span class="dot dot--coin"></span>Coinbase<span class="sub">†</span></div>
+              <div role="cell" class="mono">COINx</div>
+              <div role="cell" class="muted">Fintech</div>
+              <div role="cell" class="ledger__num gold">4.79%</div>
+            </div>
+            <div class="ledger__row" role="row" title="Microsoft (MSFTx) — liquid substitute for MA until MAx routes on Jupiter">
+              <div role="cell" class="ledger__rank">12</div>
+              <div role="cell" class="ledger__co"><span class="dot dot--msft"></span>Microsoft<span class="sub">†</span></div>
+              <div role="cell" class="mono">MSFTx</div>
+              <div role="cell" class="muted">Large Cap Tech</div>
+              <div role="cell" class="ledger__num gold">4.11%</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ===== mechanics view: single big glass card ===== -->
+      <section class="stage__body view view--mechanics" aria-label="How it works">
+        <article class="mech-card">
+          <div class="eyebrow">
+            <span class="eyebrow__star" aria-hidden="true">★</span>
+            The Mechanics · Four steps, fully automatic
+          </div>
+
+          <h2 class="mech-card__title">How Trumpfolio works.</h2>
+
+          <div class="mech-steps">
+            <div class="step">
+              <div class="step__n">01</div>
+              <div class="step__t">Buy the token</div>
+              <p class="step__c">
+                Grab <span class="mono-tag">$TRUMPFOLIO</span> on pump.fun with any Solana wallet. Every
+                trade routes a slice of creator-fees into the on-chain treasury.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step__n">02</div>
+              <div class="step__t">Fees accumulate</div>
+              <p class="step__c">
+                As the coin trades, the treasury fills with SOL. Every flow is
+                recorded on Solana and viewable on the public ledger.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step__n">03</div>
+              <div class="step__t">The basket is bought</div>
+              <p class="step__c">
+                Every five minutes a bot claims the fees and buys the twelve
+                disclosed names &mdash; NVDA, TSLA, AAPL and the rest &mdash; as
+                real tokenized xStocks via Jupiter.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step__n">04</div>
+              <div class="step__t">Equities land in your wallet</div>
+              <p class="step__c">
+                Fresh xStocks airdrop proportional to each holder's share of
+                supply. They arrive directly. No staking. No claims. No clicks.
+              </p>
+            </div>
+          </div>
+
+          <a href="#dashboard" class="mech-back" data-view-link="dashboard">← Back to dashboard</a>
+        </article>
+      </section>
+    </main>
+
+    <!-- Production mint + live bot API (VPS). Override API base if you add a domain. -->
+    <script>
+      window.TRUMPFOLIO_CA = '5MUmGggdkh78AhQtqh4VoQ5ceSkG7B1Y8EBF4Uwtrump';
+      window.TRUMPFOLIO_API_BASE = 'http://78.141.241.151:3001';
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>
