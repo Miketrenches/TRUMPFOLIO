@@ -106,19 +106,33 @@
     });
   });
 
-  /* ---------- 5-minute drop countdown ---------- */
+  /* ---------- Next drop countdown (synced to bot /api/stats nextCycleAt) ---------- */
   const cdEl = document.getElementById('countdown');
+  let nextDropAtMs = null;
+
+  function wallClockDropMs() {
+    const now = new Date();
+    const seconds = now.getMinutes() * 60 + now.getSeconds();
+    const remainingSec = 300 - (seconds % 300);
+    return now.getTime() + remainingSec * 1000;
+  }
+
+  function formatCountdown(ms) {
+    const remaining = Math.max(0, Math.ceil(ms / 1000));
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function tickCountdown() {
+    if (!cdEl) return;
+    const target = nextDropAtMs ?? wallClockDropMs();
+    cdEl.textContent = formatCountdown(target - Date.now());
+  }
+
   if (cdEl) {
-    const tick = () => {
-      const now = new Date();
-      const seconds = now.getMinutes() * 60 + now.getSeconds();
-      const remaining = 300 - (seconds % 300);
-      const m = String(Math.floor(remaining / 60)).padStart(2, '0');
-      const s = String(remaining % 60).padStart(2, '0');
-      cdEl.textContent = `${m}:${s}`;
-    };
-    tick();
-    setInterval(tick, 1000);
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
   }
 
   /* ---------- View switcher: dashboard ↔ mechanics ---------- */
@@ -196,6 +210,11 @@
       const cycleEl = document.querySelector('.status__cycle');
       if (cycleEl && Number.isFinite(Number(data.cycles))) {
         cycleEl.textContent = String(Math.max(1, Math.round(Number(data.cycles))));
+      }
+      // sync countdown to the bot's next scheduled cycle
+      if (data.nextCycleAt) {
+        const t = Date.parse(data.nextCycleAt);
+        if (Number.isFinite(t)) nextDropAtMs = t;
       }
     } catch {
       // bot not reachable — fine, counters stay where they are
