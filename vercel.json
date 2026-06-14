@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "http://78.141.241.151:3001/api/:path*"
+    },
+    {
+      "source": "/healthz",
+      "destination": "http://78.141.241.151:3001/healthz"
+    }
+  ]
+}

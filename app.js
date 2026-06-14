@@ -17,15 +17,15 @@
     ''; // ← paste the mint here, e.g. 'Tf...trump'
 
   /* ---------- API base ----------
-     Set window.TRUMPFOLIO_API_BASE in index.html before this script.
-     Falls back to localhost:3001 when developing locally. */
+     Production (Vercel): same-origin /api/* → proxied to VPS (vercel.json).
+     Local dev: localhost:3001. Override with window.TRUMPFOLIO_API_BASE if needed. */
   const API_BASE =
     (typeof window !== 'undefined' && window.TRUMPFOLIO_API_BASE) ||
     ((typeof window !== 'undefined' &&
       (window.location.hostname === 'localhost' ||
        window.location.hostname === '127.0.0.1'))
       ? 'http://localhost:3001'
-      : '');
+      : (typeof window !== 'undefined' ? window.location.origin : ''));
 
   /* ---------- Background video: detect load state for the fallback ---------- */
   const video = document.querySelector('.bg-video');
