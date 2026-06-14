@@ -50,8 +50,16 @@ async function cycle(): Promise<void> {
   try {
     assertEnvForLive();
 
-    // 1) claim
-    const claimed = await claimCreatorFees();
+    // 1) claim (best-effort — datacenter IPs are often blocked by pump.fun Cloudflare)
+    let claimed = 0n;
+    try {
+      claimed = await claimCreatorFees();
+    } catch (e) {
+      log.warn(
+        { err: e instanceof Error ? e.message : String(e) },
+        'pump.fun · claim failed, continuing with existing treasury balance',
+      );
+    }
     rec.claimedLamports = claimed.toString();
 
     // Refresh treasury balance for the API counter

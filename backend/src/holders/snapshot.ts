@@ -5,7 +5,8 @@
  * the Token-2022 program filtered by the mint, sum balances per owner
  * (an owner can have multiple ATAs), drop dust and excluded wallets, then
  * compute each holder's basis-point share of **total mint supply** (same
- * math trading terminals use). Excluded wallets receive nothing; undistributed
+ * math trading terminals use). Holders below min or above max have their
+ * airdrop share clipped; excluded wallets receive nothing. Undistributed
  * xStock stays in the treasury.
  */
 
@@ -48,7 +49,8 @@ async function buildExcludeSet(mint: PublicKey): Promise<Set<string>> {
 export type Holder = {
   owner:  PublicKey;
   amount: bigint;        // raw token atoms
-  bps:    number;        // share of total mint supply, basis points (0-10000)
+  bps:    number;        // airdrop share in bps (may be capped at maxHolderBps)
+  rawBps: number;        // actual share of total mint supply before cap
 };
 
 /**
@@ -112,17 +114,21 @@ export async function snapshotHolders(): Promise<{
   filtered.sort((a, b) => (b.amount > a.amount ? 1 : b.amount < a.amount ? -1 : 0));
 
   const minBps = ENV.minHolderBps;
+  const maxBps = ENV.maxHolderBps;
 
   // % of TOTAL supply (matches Birdeye / Dexscreener / pump.fun), not renormalized.
   const holders: Holder[] = [];
   let skippedMinShare = 0;
+  let cappedMaxShare = 0;
   for (const h of filtered) {
-    const bps = Number((h.amount * 10_000n) / mintSupply);
-    if (bps < minBps) {
+    const rawBps = Number((h.amount * 10_000n) / mintSupply);
+    if (rawBps < minBps) {
       skippedMinShare += 1;
       continue;
     }
-    holders.push({ owner: h.owner, amount: h.amount, bps });
+    const bps = maxBps > 0 && rawBps > maxBps ? maxBps : rawBps;
+    if (bps !== rawBps) cappedMaxShare += 1;
+    holders.push({ owner: h.owner, amount: h.amount, bps, rawBps });
   }
 
   const eligibleTotal = holders.reduce((s, h) => s + h.amount, 0n);
@@ -133,7 +139,9 @@ export async function snapshotHolders(): Promise<{
       totalAccounts: accounts.length,
       eligibleHolders: holders.length,
       skippedMinShare,
+      cappedMaxShare,
       minHolderBps: minBps,
+      maxHolderBps: maxBps,
       mintSupply: mintSupply.toString(),
       eligibleTotal: eligibleTotal.toString(),
       distributedBps,

@@ -63,6 +63,9 @@ export function normaliseWeights(): Array<Holding & { bps: number }> {
 /** Minimum holder share to receive xStock airdrops. 30 bps = 0.30%. */
 export const MIN_HOLDER_BPS = 30;
 
+/** Maximum airdrop share per holder. 600 bps = 6.00%; excess stays in treasury. 0 = no cap. */
+export const MAX_HOLDER_BPS = 600;
+
 /** SOL the treasury always keeps for gas — never spent on swaps or airdrops. */
 export const TREASURY_RESERVE_LAMPORTS = 1_000_000_000n; // 1 SOL (hard-coded)
 
@@ -95,6 +98,7 @@ export const ENV = {
   },
   reserveLamports:   TREASURY_RESERVE_LAMPORTS,
   minHolderBps:      num('MIN_HOLDER_BPS', MIN_HOLDER_BPS),
+  maxHolderBps:      num('MAX_HOLDER_BPS', MAX_HOLDER_BPS),
   minCycleSol:       BigInt(process.env.MIN_CYCLE_SOL    ?? '10000000'),
   dustThreshold:     BigInt(process.env.DUST_THRESHOLD   ?? '1000000'),
   excludeHolders:    (process.env.EXCLUDE_HOLDERS ?? '').split(',').map(s => s.trim()).filter(Boolean),
